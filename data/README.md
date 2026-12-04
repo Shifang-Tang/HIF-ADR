@@ -1,6 +1,6 @@
 # Experiment data
 
-[Data archives (available after release)](https://github.com/Shifang-Tang/HIF-ADR/releases/latest)
+[Data archive](https://github.com/Shifang-Tang/HIF-ADR/releases/latest)
 
 ## Download and extract (run from the HIF-ADR project root)
 
