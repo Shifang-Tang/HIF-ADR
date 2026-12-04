@@ -214,6 +214,25 @@ class CaseGraphDataset(Dataset):
     def __len__(self) -> int:
         return self.num_cases
 
+    def component_counts(self, rows):
+        """Count complete graph components before allocating node features."""
+        self._ensure_open()
+        index = self._index_arrays
+        counts = [index[name][rows + 1] - index[name][rows] for name in (
+            "drug_ptr", "indication_ptr", "drug_indication_ptr"
+        )]
+        if self.ps_only:
+            counts = np.array([
+                (selection.drug_indices.numel(), selection.indication_indices.numel(),
+                 selection.relation_source.numel())
+                for selection in (self._ps_selection(int(row)) for row in rows)
+            ], dtype=np.int64).reshape(-1, 3).T
+        drugs, indications, relations = counts
+        return (
+            2 + (1 if self.remove_regimen else 2) * drugs + indications,
+            2 + (2 if self.remove_regimen else 4) * drugs + 2 * indications + 2 * relations,
+        )
+
     def _ps_selection(self, case_row: int) -> PSOnlySelection:
         assert self._index_arrays is not None
         index = self._index_arrays

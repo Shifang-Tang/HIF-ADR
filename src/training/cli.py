@@ -74,8 +74,10 @@ def evaluation_main(baseline=False):
         record["labels"],
         cohort,
         cohort.rows[args.split],
-        min(cfg["evaluation_batch_size"], cfg["microbatch_size"]),
+        cfg["evaluation_batch_size"],
         device,
+        max_nodes=cfg.get("graph_microbatch_max_nodes", 90_000),
+        max_edges=cfg.get("graph_microbatch_max_edges", 140_000),
     )
     write_json(
         args.output,

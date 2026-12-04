@@ -2,13 +2,15 @@
 
 import numpy as np
 import torch
-from torch.utils.data import ConcatDataset, Subset
-from torch_geometric.loader import DataLoader
+from torch.utils.data import ConcatDataset
+from torch_geometric.data import Batch
 
 from src.encoding.common import read_json, sha256_file
 from src.graph.constants import CASE_READOUT
 from src.graph.dataset import CaseGraphDataset
 from src.settings import as_dataset_paths, digest, load_labels
+
+from .batching import graph_slices
 
 
 class Cohort:
@@ -82,8 +84,20 @@ class Cohort:
                 counts += np.bincount(labels[indexes], minlength=len(counts))
         return torch.from_numpy(counts)
 
-    def loader(self, rows, size, workers=0):
-        return DataLoader(Subset(self.graphs, rows), batch_size=size, num_workers=workers, shuffle=False)
+    def component_counts(self, rows):
+        nodes, edges = np.empty(len(rows), dtype=np.int64), np.empty(len(rows), dtype=np.int64)
+        for i, part in enumerate(self.parts):
+            selected = (rows >= self.offsets[i]) & (rows < self.offsets[i + 1])
+            if selected.any():
+                nodes[selected], edges[selected] = part.component_counts(rows[selected] - self.offsets[i])
+        return nodes, edges
+
+    def loader(self, rows, size, *, max_nodes=90_000, max_edges=140_000):
+        for offset in range(0, len(rows), size):
+            logical = rows[offset : offset + size]
+            nodes, edges = self.component_counts(logical)
+            for section in graph_slices(nodes, edges, max_nodes, max_edges):
+                yield Batch.from_data_list([self.graphs[int(row)] for row in logical[section]])
 
 
 def encoder_identity(cohort):

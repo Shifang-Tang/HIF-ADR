@@ -6,7 +6,9 @@ feedforward_dim: 2048
 attention_budget: 8000000
 epochs: 300
 batch_size: 6144
-microbatch_size: 128
+shuffle_block_size: 24576
+graph_microbatch_max_nodes: 90000
+graph_microbatch_max_edges: 140000
 evaluation_batch_size: 2048
 learning_rate: 0.0005
 weight_decay: 0.0001

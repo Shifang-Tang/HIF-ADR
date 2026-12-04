@@ -17,6 +17,7 @@ from src.metrics import KS, ranking_sums
 from src.models.hif_adr import HIFADR
 from src.settings import digest, write_json
 
+from .batching import annual_batches
 from .data import check_encoders, encoder_identity, stable_validation_indices
 from .losses import (
     build_pairwise_ranking_context,
@@ -77,14 +78,14 @@ def rank_labels(logits, k):
 
 
 @torch.inference_mode()
-def evaluate(model, labels, cohort, rows, size, device):
+def evaluate(model, labels, cohort, rows, size, device, **limits):
     if len(rows) == 0:
         raise ValueError("The evaluation set is empty")
     model.eval()
     local = {name: i for i, name in enumerate(cohort.labels)}
     mapping = torch.tensor([local.get(name, -1) for name in labels], device=device)
     sums = Counter()
-    for batch in cohort.loader(rows, size):
+    for batch in cohort.loader(rows, size, **limits):
         batch = batch.to(device)
         order = rank_labels(model(batch).float(), max(KS))
         sums.update(ranking_sums(order, batch["case"].y, mapping))
@@ -113,10 +114,13 @@ def fit(name, ablation, cfg, cohort, destination, device, resume):
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
-    batch_size, micro = int(cfg["batch_size"]), int(cfg["microbatch_size"])
-    eval_size = min(micro, int(cfg["evaluation_batch_size"]))
-    if min(batch_size, micro, eval_size, cfg["epochs"], cfg["monitor_cases"], cfg["patience"]) < 1:
-        raise ValueError("Batch sizes, epochs, monitoring case count, and patience must be positive")
+    batch_size, block_size = int(cfg["batch_size"]), int(cfg["shuffle_block_size"])
+    eval_size = int(cfg["evaluation_batch_size"])
+    limits = {"max_nodes": int(cfg["graph_microbatch_max_nodes"]),
+              "max_edges": int(cfg["graph_microbatch_max_edges"])}
+    if min(batch_size, eval_size, *limits.values(), cfg["epochs"], cfg["monitor_cases"], cfg["patience"]) < 1:
+        raise ValueError("Batch sizes, graph budgets, epochs, monitoring cases, and patience must be positive")
+    batches = annual_batches(training, cohort.offsets, batch_size, block_size, seed, 0)
     monitor = val[stable_validation_indices(len(val), cfg["monitor_cases"])]
     common = {
         "model": name,
@@ -132,8 +136,10 @@ def fit(name, ablation, cfg, cohort, destination, device, resume):
             raise ValueError("Completed model parameters or inputs differ from the current run")
         return final
     model = make_model(name, cfg, cohort.metadata, len(cohort.labels)).to(device)
+    if name == "hif_adr":
+        torch.manual_seed(seed)
     opt = torch.optim.AdamW(model.parameters(), lr=cfg["learning_rate"], weight_decay=cfg["weight_decay"])
-    steps = cfg["epochs"] * math.ceil(len(training) / batch_size)
+    steps = cfg["epochs"] * len(batches)
     warm = max(1, int(steps * cfg["warmup_ratio"]))
 
     def factor(step):
@@ -155,18 +161,18 @@ def fit(name, ablation, cfg, cohort, destination, device, resume):
         scheduler.load_state_dict(state["scheduler"])
         scaler.load_state_dict(state["scaler"])
         start, candidates, stale, history = (state[k] for k in ("epoch", "candidates", "stale", "history"))
+        torch.set_rng_state(state["torch_rng"])
+        if device.type == "cuda":
+            torch.cuda.set_rng_state_all(state["cuda_rng"])
         del state
     for epoch in range(start + 1, cfg["epochs"] + 1):
         if stale >= cfg["patience"]:
             break
-        torch.manual_seed(seed + epoch)
-        rng = np.random.default_rng(seed + epoch)
-        order = rng.permutation(training)
+        batches = annual_batches(training, cohort.offsets, batch_size, block_size, seed, epoch - 1)
         model.train()
-        for offset in range(0, len(order), batch_size):
-            logical = order[offset : offset + batch_size]
+        for logical in batches:
             opt.zero_grad(set_to_none=True)
-            for batch in cohort.loader(logical, min(micro, batch_size)):
+            for batch in cohort.loader(logical, batch_size, **limits):
                 batch = batch.to(device)
                 truth = batch["case"].y
                 with torch.autocast(device_type=device.type, enabled=amp):
@@ -185,7 +191,7 @@ def fit(name, ablation, cfg, cohort, destination, device, resume):
             scaler.update()
             if scaler.get_scale() >= scale:
                 scheduler.step()
-        metrics = evaluate(model, cohort.labels, cohort, monitor, eval_size, device)
+        metrics = evaluate(model, cohort.labels, cohort, monitor, eval_size, device, **limits)
         score = metrics["ndcg@10"]
         stale = 0 if not candidates or score > candidates[0][0] else stale + 1
         old = candidates
@@ -203,6 +209,8 @@ def fit(name, ablation, cfg, cohort, destination, device, resume):
                 "optimizer": opt.state_dict(),
                 "scheduler": scheduler.state_dict(),
                 "scaler": scaler.state_dict(),
+                "torch_rng": torch.get_rng_state(),
+                "cuda_rng": torch.cuda.get_rng_state_all() if device.type == "cuda" else [],
                 "history": history,
                 "candidates": candidates,
                 "stale": stale,
@@ -217,7 +225,7 @@ def fit(name, ablation, cfg, cohort, destination, device, resume):
         model.load_state_dict(
             torch.load(root / f"candidate-{epoch}.pt", weights_only=True, map_location="cpu")
         )
-        validation.append({"epoch": epoch, **evaluate(model, cohort.labels, cohort, val, eval_size, device)})
+        validation.append({"epoch": epoch, **evaluate(model, cohort.labels, cohort, val, eval_size, device, **limits)})
     chosen = max(validation, key=lambda r: (r["ndcg@10"], r["map@10"], -r["epoch"]))["epoch"]
     weights = torch.load(root / f"candidate-{chosen}.pt", weights_only=True, map_location="cpu")
     write_json(root / "validation.json", {"selected_epoch": chosen, "monitor": history, "full": validation})

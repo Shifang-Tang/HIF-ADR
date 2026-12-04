@@ -49,6 +49,8 @@ def case(role="C"):
 def test_graph_and_classifier(mode, n_drugs, n_indi):
     ds = InputCase(case(), Vectors(), mode)
     graph = ds[0]
+    nodes, edges = ds.component_counts(np.array([0]))
+    assert nodes.tolist() == [graph.num_nodes] and edges.tolist() == [graph.num_edges]
     assert graph["drug"].num_nodes == n_drugs and graph["indication"].num_nodes == n_indi
     assert ("regimen" in graph.node_types) == (mode != "no-regimen")
     assert graph["drug"].smiles_present.tolist() == [True, False][:n_drugs]
