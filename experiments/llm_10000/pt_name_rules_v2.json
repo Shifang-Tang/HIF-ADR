@@ -1,0 +1,955 @@
+{
+  "version": "surface-form-normalization-v2",
+  "vocabulary_sha256": "8114e910265a0537b51b00d864a7b3a95474c320200952b9ac82490f3e8cd03f",
+  "description": "Normalize only British/American spelling, case, whitespace, hyphens, and individually reviewed equivalent word orders or lexical forms. Original vocabulary names take priority. Do not choose mappings using approximate string matching, semantic models, or true labels. Do not automatically map abbreviations, clinical synonyms, broader or narrower concepts, or names lacking qualifiers. These are fixed rules for this experiment, not a complete MedDRA LLT-to-PT dictionary.",
+  "reference": "https://admin.meddra.org/sites/default/files/guidance/file/intguide_26_0_English.pdf",
+  "spelling_tokens": {
+    "diarrhea": "diarrhoea",
+    "dyspnea": "dyspnoea",
+    "edema": "oedema",
+    "anemia": "anaemia",
+    "hyperkalemia": "hyperkalaemia",
+    "hypoglycemia": "hypoglycaemia",
+    "hyperglycemia": "hyperglycaemia",
+    "hyponatremia": "hyponatraemia",
+    "paresthesia": "paraesthesia",
+    "hyperprolactinemia": "hyperprolactinaemia",
+    "melena": "melaena",
+    "hypokalemia": "hypokalaemia",
+    "hypomagnesemia": "hypomagnesaemia",
+    "galactorrhea": "galactorrhoea",
+    "hyperlipidemia": "hyperlipidaemia",
+    "gynecomastia": "gynaecomastia",
+    "dysmenorrhea": "dysmenorrhoea",
+    "hypocalcemia": "hypocalcaemia",
+    "amenorrhea": "amenorrhoea",
+    "hypercalcemia": "hypercalcaemia",
+    "apnea": "apnoea",
+    "hemorrhage": "haemorrhage",
+    "hemorrhagic": "haemorrhagic",
+    "hyperammonemia": "hyperammonaemia",
+    "hyperuricemia": "hyperuricaemia",
+    "hypoesthesia": "hypoaesthesia",
+    "hypesthesia": "hypoaesthesia",
+    "hyperbilirubinemia": "hyperbilirubinaemia",
+    "methemoglobinemia": "methaemoglobinaemia",
+    "rhinorrhea": "rhinorrhoea",
+    "hypophosphatemia": "hypophosphataemia",
+    "erythrodysesthesia": "erythrodysaesthesia",
+    "dyslipidemia": "dyslipidaemia",
+    "hypernatremia": "hypernatraemia",
+    "normalized": "normalised",
+    "generalized": "generalised",
+    "hypochloremia": "hypochloraemia",
+    "esophageal": "oesophageal",
+    "hypercholesterolemia": "hypercholesterolaemia",
+    "esophagitis": "oesophagitis",
+    "leukemia": "leukaemia",
+    "hematuria": "haematuria",
+    "neovascularization": "neovascularisation",
+    "gastroesophageal": "gastrooesophageal",
+    "hypermagnesemia": "hypermagnesaemia",
+    "hyperphosphatemia": "hyperphosphataemia",
+    "hyperemia": "hyperaemia",
+    "fetal": "foetal",
+    "discoloration": "discolouration",
+    "hemolysis": "haemolysis",
+    "myxedema": "myxoedema",
+    "hemoptysis": "haemoptysis",
+    "hypercreatininemia": "hypercreatininaemia",
+    "hemophagocytic": "haemophagocytic",
+    "hypoalbuminemia": "hypoalbuminaemia",
+    "hematoma": "haematoma",
+    "ischemia": "ischaemia",
+    "ischemic": "ischaemic",
+    "hypogammaglobulinemia": "hypogammaglobulinaemia"
+  },
+  "word_order": [
+    [
+      "Peripheral oedema",
+      "Oedema peripheral"
+    ],
+    [
+      "Intracranial haemorrhage",
+      "Haemorrhage intracranial"
+    ],
+    [
+      "Peripheral neuropathy",
+      "Neuropathy peripheral"
+    ],
+    [
+      "Blurred vision",
+      "Vision blurred"
+    ],
+    [
+      "Contact dermatitis",
+      "Dermatitis contact"
+    ],
+    [
+      "Acneiform dermatitis",
+      "Dermatitis acneiform"
+    ],
+    [
+      "Hypotension orthostatic",
+      "Orthostatic hypotension"
+    ],
+    [
+      "Neonatal hypotonia",
+      "Hypotonia neonatal"
+    ],
+    [
+      "Acute pancreatitis",
+      "Pancreatitis acute"
+    ],
+    [
+      "Decreased libido",
+      "Libido decreased"
+    ],
+    [
+      "Delayed ejaculation",
+      "Ejaculation delayed"
+    ],
+    [
+      "Neonatal hypoglycaemia",
+      "Hypoglycaemia neonatal"
+    ],
+    [
+      "Neonatal sepsis",
+      "Sepsis neonatal"
+    ],
+    [
+      "Appetite decreased",
+      "Decreased appetite"
+    ],
+    [
+      "Colitis pseudomembranous",
+      "Pseudomembranous colitis"
+    ],
+    [
+      "Neonatal bradycardia",
+      "Bradycardia neonatal"
+    ],
+    [
+      "Genital fungal infection",
+      "Genital infection fungal"
+    ],
+    [
+      "Aspiration pneumonia",
+      "Pneumonia aspiration"
+    ],
+    [
+      "Neonatal jaundice",
+      "Jaundice neonatal"
+    ],
+    [
+      "Paradoxical bronchospasm",
+      "Bronchospasm paradoxical"
+    ],
+    [
+      "Increased alanine aminotransferase",
+      "Alanine aminotransferase increased"
+    ],
+    [
+      "Increased aspartate aminotransferase",
+      "Aspartate aminotransferase increased"
+    ],
+    [
+      "Cholestatic hepatitis",
+      "Hepatitis cholestatic"
+    ],
+    [
+      "Pure red cell aplasia",
+      "Aplasia pure red cell"
+    ],
+    [
+      "Neonatal anaemia",
+      "Anaemia neonatal"
+    ],
+    [
+      "Neonatal apnoea",
+      "Apnoea neonatal"
+    ],
+    [
+      "Increased blood creatinine",
+      "Blood creatinine increased"
+    ],
+    [
+      "Neonatal thrombocytopenia",
+      "Thrombocytopenia neonatal"
+    ],
+    [
+      "Malignant hyperthermia",
+      "Hyperthermia malignant"
+    ],
+    [
+      "Exfoliative dermatitis",
+      "Dermatitis exfoliative"
+    ],
+    [
+      "Allergic conjunctivitis",
+      "Conjunctivitis allergic"
+    ],
+    [
+      "Tachycardia neonatal",
+      "Neonatal tachycardia"
+    ],
+    [
+      "Hypotension neonatal",
+      "Neonatal hypotension"
+    ],
+    [
+      "Seizure neonatal",
+      "Neonatal seizure"
+    ],
+    [
+      "Decreased bone density",
+      "Bone density decreased"
+    ],
+    [
+      "Irregular menstruation",
+      "Menstruation irregular"
+    ],
+    [
+      "Neonatal neutropenia",
+      "Neutropenia neonatal"
+    ],
+    [
+      "Congestive cardiac failure",
+      "Cardiac failure congestive"
+    ],
+    [
+      "Neonatal hypothermia",
+      "Hypothermia neonatal"
+    ],
+    [
+      "Neonatal cyanosis",
+      "Cyanosis neonatal"
+    ],
+    [
+      "Cholestatic jaundice",
+      "Jaundice cholestatic"
+    ],
+    [
+      "Increased blood urea",
+      "Blood urea increased"
+    ],
+    [
+      "Oral paraesthesia",
+      "Paraesthesia oral"
+    ],
+    [
+      "Hypotension procedural",
+      "Procedural hypotension"
+    ],
+    [
+      "Appetite increased",
+      "Increased appetite"
+    ],
+    [
+      "Haemorrhagic cystitis",
+      "Cystitis haemorrhagic"
+    ],
+    [
+      "Neonatal feeding disorder",
+      "Feeding disorder neonatal"
+    ],
+    [
+      "Neonatal tremor",
+      "Tremor neonatal"
+    ],
+    [
+      "Neonatal convulsion",
+      "Convulsion neonatal"
+    ],
+    [
+      "Genital pruritus",
+      "Pruritus genital"
+    ],
+    [
+      "Neonatal arrhythmia",
+      "Arrhythmia neonatal"
+    ],
+    [
+      "Neonatal hypertension",
+      "Hypertension neonatal"
+    ],
+    [
+      "Orbital cellulitis",
+      "Cellulitis orbital"
+    ],
+    [
+      "Ulcerative colitis",
+      "Colitis ulcerative"
+    ],
+    [
+      "Allergic dermatitis",
+      "Dermatitis allergic"
+    ],
+    [
+      "Atopic dermatitis",
+      "Dermatitis atopic"
+    ],
+    [
+      "Male breast cancer",
+      "Breast cancer male"
+    ],
+    [
+      "Hypocalcaemia neonatal",
+      "Neonatal hypocalcaemia"
+    ],
+    [
+      "Decreased glomerular filtration rate",
+      "Glomerular filtration rate decreased"
+    ],
+    [
+      "Ischaemic necrosis",
+      "Necrosis ischaemic"
+    ],
+    [
+      "Increased transaminases",
+      "Transaminases increased"
+    ],
+    [
+      "Gastrointestinal haemorrhage lower",
+      "Lower gastrointestinal haemorrhage"
+    ],
+    [
+      "Gastrointestinal haemorrhage upper",
+      "Upper gastrointestinal haemorrhage"
+    ],
+    [
+      "Upper abdominal pain",
+      "Abdominal pain upper"
+    ],
+    [
+      "Malignant neoplasm",
+      "Neoplasm malignant"
+    ],
+    [
+      "Increased intraocular pressure",
+      "Intraocular pressure increased"
+    ],
+    [
+      "Hepatic coma",
+      "Coma hepatic"
+    ],
+    [
+      "Oedema periorbital",
+      "Periorbital oedema"
+    ],
+    [
+      "Subcutaneous haemorrhage",
+      "Haemorrhage subcutaneous"
+    ],
+    [
+      "Aseptic meningitis",
+      "Meningitis aseptic"
+    ],
+    [
+      "Maculo-papular rash",
+      "Rash maculo-papular"
+    ],
+    [
+      "Increased blood creatine phosphokinase",
+      "Blood creatine phosphokinase increased"
+    ],
+    [
+      "Paralytic ileus",
+      "Ileus paralytic"
+    ],
+    [
+      "Neonatal diarrhoea",
+      "Diarrhoea neonatal"
+    ],
+    [
+      "Creatinine blood increased",
+      "Blood creatinine increased"
+    ],
+    [
+      "Hypoglycaemic shock",
+      "Shock hypoglycaemic"
+    ],
+    [
+      "Neonatal rash",
+      "Rash neonatal"
+    ],
+    [
+      "Postural dizziness",
+      "Dizziness postural"
+    ],
+    [
+      "Spontaneous abortion",
+      "Abortion spontaneous"
+    ],
+    [
+      "Oedema macular",
+      "Macular oedema"
+    ],
+    [
+      "Increased blood glucose",
+      "Blood glucose increased"
+    ],
+    [
+      "Urinary tract haemorrhage",
+      "Haemorrhage urinary tract"
+    ],
+    [
+      "Neonatal hypertonia",
+      "Hypertonia neonatal"
+    ],
+    [
+      "Dreams abnormal",
+      "Abnormal dreams"
+    ],
+    [
+      "Erythematous rash",
+      "Rash erythematous"
+    ],
+    [
+      "Tuberculosis pulmonary",
+      "Pulmonary tuberculosis"
+    ],
+    [
+      "Oral hypoesthesia",
+      "Hypoaesthesia oral"
+    ],
+    [
+      "Lower abdominal pain",
+      "Abdominal pain lower"
+    ],
+    [
+      "Oedema face",
+      "Face oedema"
+    ],
+    [
+      "Increased blood bilirubin",
+      "Blood bilirubin increased"
+    ],
+    [
+      "Neonatal death",
+      "Death neonatal"
+    ],
+    [
+      "Congenital deafness",
+      "Deafness congenital"
+    ],
+    [
+      "Tuberculosis extrapulmonary",
+      "Extrapulmonary tuberculosis"
+    ],
+    [
+      "Bullous dermatitis",
+      "Dermatitis bullous"
+    ],
+    [
+      "Increased blood cholesterol",
+      "Blood cholesterol increased"
+    ],
+    [
+      "Endophthalmitis bacterial",
+      "Bacterial endophthalmitis"
+    ],
+    [
+      "Generalised pruritus",
+      "Pruritus generalised"
+    ],
+    [
+      "Megaloblastic anaemia",
+      "Anaemia megaloblastic"
+    ],
+    [
+      "Allergic rhinitis",
+      "Rhinitis allergic"
+    ],
+    [
+      "Increased blood uric acid",
+      "Blood uric acid increased"
+    ],
+    [
+      "Congenital heart disease",
+      "Heart disease congenital"
+    ],
+    [
+      "Hepatitis immune-mediated",
+      "Immune-mediated hepatitis"
+    ],
+    [
+      "Congenital cataract",
+      "Cataract congenital"
+    ],
+    [
+      "Generalised rash",
+      "Rash generalised"
+    ],
+    [
+      "Oesophagitis erosive",
+      "Erosive oesophagitis"
+    ],
+    [
+      "Increased hepatic enzyme",
+      "Hepatic enzyme increased"
+    ],
+    [
+      "Necrolysis epidermal toxic",
+      "Toxic epidermal necrolysis"
+    ],
+    [
+      "Neonatal somnolence",
+      "Somnolence neonatal"
+    ],
+    [
+      "Neonatal constipation",
+      "Constipation neonatal"
+    ],
+    [
+      "Headache vascular",
+      "Vascular headache"
+    ],
+    [
+      "Neonatal renal failure",
+      "Renal failure neonatal"
+    ],
+    [
+      "Increased blood sodium",
+      "Blood sodium increased"
+    ],
+    [
+      "Increased blood triglycerides",
+      "Blood triglycerides increased"
+    ],
+    [
+      "Perforation gastrointestinal",
+      "Gastrointestinal perforation"
+    ],
+    [
+      "Erosive gastritis",
+      "Gastritis erosive"
+    ],
+    [
+      "Bacterial skin infection",
+      "Skin bacterial infection"
+    ],
+    [
+      "Pruritus oral",
+      "Oral pruritus"
+    ],
+    [
+      "Increased blood alkaline phosphatase",
+      "Blood alkaline phosphatase increased"
+    ],
+    [
+      "Eczema dyshidrotic",
+      "Dyshidrotic eczema"
+    ],
+    [
+      "Anaemia haemolytic",
+      "Haemolytic anaemia"
+    ],
+    [
+      "Neonatal leukopenia",
+      "Leukopenia neonatal"
+    ],
+    [
+      "Hepatitis autoimmune",
+      "Autoimmune hepatitis"
+    ],
+    [
+      "Increased intracranial pressure",
+      "Intracranial pressure increased"
+    ],
+    [
+      "Hernia inguinal",
+      "Inguinal hernia"
+    ],
+    [
+      "Hernia umbilical",
+      "Umbilical hernia"
+    ],
+    [
+      "Pneumonitis immune-mediated",
+      "Immune-mediated pneumonitis"
+    ],
+    [
+      "Cholesterol blood increased",
+      "Blood cholesterol increased"
+    ],
+    [
+      "Gastrointestinal haemorrhage neonatal",
+      "Neonatal gastrointestinal haemorrhage"
+    ],
+    [
+      "Gastrointestinal disorder functional",
+      "Functional gastrointestinal disorder"
+    ],
+    [
+      "Vesicular rash",
+      "Rash vesicular"
+    ],
+    [
+      "Congenital pulmonary valve stenosis",
+      "Pulmonary valve stenosis congenital"
+    ],
+    [
+      "Decreased blood pressure",
+      "Blood pressure decreased"
+    ],
+    [
+      "Hepatitis B chronic",
+      "Chronic hepatitis B"
+    ],
+    [
+      "Hepatitis B acute",
+      "Acute hepatitis B"
+    ],
+    [
+      "Encephalopathy hepatic",
+      "Hepatic encephalopathy"
+    ],
+    [
+      "Gastric obstruction",
+      "Obstruction gastric"
+    ],
+    [
+      "Candidiasis vulvovaginal",
+      "Vulvovaginal candidiasis"
+    ],
+    [
+      "Ischaemic colitis",
+      "Colitis ischaemic"
+    ],
+    [
+      "Increased blood lactate dehydrogenase",
+      "Blood lactate dehydrogenase increased"
+    ],
+    [
+      "Thyroiditis autoimmune",
+      "Autoimmune thyroiditis"
+    ],
+    [
+      "Decreased oxygen saturation",
+      "Oxygen saturation decreased"
+    ]
+  ],
+  "lexical_forms": [
+    [
+      "Infections",
+      "Infection",
+      "Singular/plural forms"
+    ],
+    [
+      "Falls",
+      "Fall",
+      "Singular/plural forms"
+    ],
+    [
+      "Blisters",
+      "Blister",
+      "Singular/plural forms"
+    ],
+    [
+      "Muscle spasm",
+      "Muscle spasms",
+      "Singular/plural forms"
+    ],
+    [
+      "Eyelid pruritus",
+      "Eyelids pruritus",
+      "Singular/plural forms"
+    ],
+    [
+      "Transaminase increased",
+      "Transaminases increased",
+      "Singular/plural forms"
+    ],
+    [
+      "Neonatal seizures",
+      "Neonatal seizure",
+      "Singular/plural forms"
+    ],
+    [
+      "Stoma complications",
+      "Stoma complication",
+      "Singular/plural forms"
+    ],
+    [
+      "Muscle weakness",
+      "Muscular weakness",
+      "Noun/adjective forms"
+    ],
+    [
+      "Confusion state",
+      "Confusional state",
+      "Noun/adjective forms"
+    ],
+    [
+      "Facial oedema",
+      "Face oedema",
+      "Noun/adjective forms"
+    ],
+    [
+      "Corneal epithelial defect",
+      "Corneal epithelium defect",
+      "Noun/adjective forms"
+    ],
+    [
+      "Menstrual irregularity",
+      "Menstruation irregular",
+      "Noun/adjective forms"
+    ],
+    [
+      "Hearing impairment",
+      "Hearing impaired",
+      "Noun/adjective forms"
+    ],
+    [
+      "Cardiorespiratory arrest",
+      "Cardio-respiratory arrest",
+      "Joined words and hyphens"
+    ],
+    [
+      "Superficial siderosis of the central nervous system",
+      "Superficial siderosis of central nervous system",
+      "Articles"
+    ],
+    [
+      "Persistent pulmonary hypertension of the newborn",
+      "Newborn persistent pulmonary hypertension",
+      "Word order and prepositions"
+    ],
+    [
+      "Poor feeding in infant",
+      "Poor feeding infant",
+      "Prepositions"
+    ],
+    [
+      "Jaw pain",
+      "Pain in jaw",
+      "Word order and prepositions"
+    ],
+    [
+      "Eyelid erythema",
+      "Erythema of eyelid",
+      "Word order and prepositions"
+    ],
+    [
+      "Tendinitis",
+      "Tendonitis",
+      "Verified spelling differences"
+    ],
+    [
+      "Thrombocytopaenia",
+      "Thrombocytopenia",
+      "Verified spelling differences"
+    ],
+    [
+      "Fecal incontinence",
+      "Faecal incontinence",
+      "Verified spelling differences"
+    ],
+    [
+      "Interstital lung disease",
+      "Interstitial lung disease",
+      "Verified spelling differences"
+    ],
+    [
+      "Leucopenia",
+      "Leukopenia",
+      "Verified spelling differences"
+    ],
+    [
+      "Hemolytic anaemia",
+      "Haemolytic anaemia",
+      "Verified spelling differences"
+    ],
+    [
+      "Hemolytic anemia",
+      "Haemolytic anaemia",
+      "Verified spelling differences"
+    ],
+    [
+      "Methemoglobinaemia",
+      "Methaemoglobinaemia",
+      "Verified spelling differences"
+    ],
+    [
+      "Hospitalization",
+      "Hospitalisation",
+      "Verified spelling differences"
+    ],
+    [
+      "Puritus",
+      "Pruritus",
+      "Verified spelling differences"
+    ],
+    [
+      "Fecaluria",
+      "Faecaluria",
+      "Verified spelling differences"
+    ],
+    [
+      "Interstial lung disease",
+      "Interstitial lung disease",
+      "Verified spelling differences"
+    ],
+    [
+      "Keratocanthoma",
+      "Keratoacanthoma",
+      "Verified spelling differences"
+    ],
+    [
+      "Hypovolemia",
+      "Hypovolaemia",
+      "Verified spelling differences"
+    ],
+    [
+      "Hemarthrosis",
+      "Haemarthrosis",
+      "Verified spelling differences"
+    ],
+    [
+      "Osteonecrosis of the jaw",
+      "Osteonecrosis of jaw",
+      "Singular/plural forms, articles, prepositions, or joined-word formatting"
+    ],
+    [
+      "Gastro-oesophageal reflux disease",
+      "Gastrooesophageal reflux disease",
+      "Singular/plural forms, articles, prepositions, or joined-word formatting"
+    ],
+    [
+      "Hepatic enzymes increased",
+      "Hepatic enzyme increased",
+      "Singular/plural forms, articles, prepositions, or joined-word formatting"
+    ],
+    [
+      "Skin pain",
+      "Pain of skin",
+      "Singular/plural forms, articles, prepositions, or joined-word formatting"
+    ],
+    [
+      "Application site papule",
+      "Application site papules",
+      "Singular/plural forms, articles, prepositions, or joined-word formatting"
+    ],
+    [
+      "Increased hepatic enzymes",
+      "Hepatic enzyme increased",
+      "Singular/plural forms, articles, prepositions, or joined-word formatting"
+    ],
+    [
+      "Hypopigmentation of the skin",
+      "Skin hypopigmentation",
+      "Singular/plural forms, articles, prepositions, or joined-word formatting"
+    ],
+    [
+      "Hallucinations",
+      "Hallucination",
+      "Singular/plural forms, articles, prepositions, or joined-word formatting"
+    ],
+    [
+      "Urgency of micturition",
+      "Micturition urgency",
+      "Singular/plural forms, articles, prepositions, or joined-word formatting"
+    ],
+    [
+      "Chemical injury of eye",
+      "Chemical eye injury",
+      "Singular/plural forms, articles, prepositions, or joined-word formatting"
+    ],
+    [
+      "Application site vesicle",
+      "Application site vesicles",
+      "Singular/plural forms, articles, prepositions, or joined-word formatting"
+    ],
+    [
+      "Squamous cell carcinoma of the skin",
+      "Squamous cell carcinoma of skin",
+      "Singular/plural forms, articles, prepositions, or joined-word formatting"
+    ],
+    [
+      "Hypnagogic hallucinations",
+      "Hypnagogic hallucination",
+      "Singular/plural forms, articles, prepositions, or joined-word formatting"
+    ],
+    [
+      "Hypnopompic hallucinations",
+      "Hypnopompic hallucination",
+      "Singular/plural forms, articles, prepositions, or joined-word formatting"
+    ],
+    [
+      "Foreign body sensation",
+      "Sensation of foreign body",
+      "Singular/plural forms, articles, prepositions, or joined-word formatting"
+    ],
+    [
+      "Extremity pain",
+      "Pain in extremity",
+      "Singular/plural forms, articles, prepositions, or joined-word formatting"
+    ],
+    [
+      "Premature closure of ductus arteriosus",
+      "Ductus arteriosus premature closure",
+      "Singular/plural forms, articles, prepositions, or joined-word formatting"
+    ],
+    [
+      "Neurological symptoms",
+      "Neurological symptom",
+      "Singular/plural forms, articles, prepositions, or joined-word formatting"
+    ],
+    [
+      "Device thrombosis",
+      "Thrombosis in device",
+      "Singular/plural forms, articles, prepositions, or joined-word formatting"
+    ],
+    [
+      "Nightmares",
+      "Nightmare",
+      "Singular/plural forms, articles, prepositions, or joined-word formatting"
+    ],
+    [
+      "Postprocedural haemorrhage",
+      "Post procedural haemorrhage",
+      "Singular/plural forms, articles, prepositions, or joined-word formatting"
+    ],
+    [
+      "Injection site vesicle",
+      "Injection site vesicles",
+      "Singular/plural forms, articles, prepositions, or joined-word formatting"
+    ],
+    [
+      "Visual hallucination",
+      "Hallucination, visual",
+      "Punctuation, word order, singular/plural forms, or joined-word formatting"
+    ],
+    [
+      "Visual hallucinations",
+      "Hallucination, visual",
+      "Punctuation, word order, singular/plural forms, or joined-word formatting"
+    ],
+    [
+      "Hallucination, hypnagogic",
+      "Hypnagogic hallucination",
+      "Punctuation, word order, singular/plural forms, or joined-word formatting"
+    ],
+    [
+      "Hallucination, hypnopompic",
+      "Hypnopompic hallucination",
+      "Punctuation, word order, singular/plural forms, or joined-word formatting"
+    ],
+    [
+      "Lymphoma non-Hodgkins",
+      "Non-Hodgkin's lymphoma",
+      "Punctuation, word order, singular/plural forms, or joined-word formatting"
+    ],
+    [
+      "Maculopapular rash",
+      "Rash maculo-papular",
+      "Punctuation, word order, singular/plural forms, or joined-word formatting"
+    ]
+  ],
+  "evaluation_directory": "name_normalization_evaluation_v2",
+  "revision_notes": "Extend v1 with individually verified surface-form differences from unmatched Qwen and DeepSeek names, without referring to true PTs or prediction correctness. Recalculate both models with the same rules and retain the original v1 rules and results.",
+  "additional_references": [
+    "https://www.orthoinfo.org/diseases--conditions/achilles-tendinitis/"
+  ]
+}

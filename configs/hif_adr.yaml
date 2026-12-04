@@ -1,0 +1,19 @@
+hidden_dim: 512
+layers: 2
+heads: 4
+dropout: 0.2
+epochs: 300
+batch_size: 6144
+microbatch_size: 128
+evaluation_batch_size: 2048
+learning_rate: 0.0005
+weight_decay: 0.0001
+warmup_ratio: 0.1
+grad_clip: 1.0
+hard_negatives: 200
+lambda_rank: 0.00005
+ranking_ks: [1, 5, 10, 20]
+monitor_cases: 100000
+patience: 30
+seed: 42
+amp: true

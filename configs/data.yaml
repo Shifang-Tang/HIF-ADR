@@ -1,0 +1,8 @@
+# Resolve relative paths from this configuration file's directory.
+data_root: ../data
+workspace: ../work
+llama: ../inputs/models/Meta-Llama-3-8B
+molformer: ../inputs/models/MoLFormer-XL-both-10pct
+temporal_quarter: 2026Q1
+temporal_start_date: '2026-01-01'
+temporal_end_date: '2026-02-28'

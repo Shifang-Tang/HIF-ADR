@@ -1,0 +1,4 @@
+# All three variants share the HIF-ADR training configuration and classifier; only graph construction changes.
+full: none
+without_regimen: no-regimen
+only_ps: ps-only

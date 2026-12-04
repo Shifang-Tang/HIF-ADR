@@ -1,0 +1,19 @@
+# version records the model version reported in the paper; set service model IDs via environment variables.
+DeepSeek:
+  version: DeepSeek-V4.1-Flash
+  max_tokens: 4096
+  temperature: 0
+  extra_body: {chat_template_kwargs: {thinking: false}}
+  allow_reasoning: false
+GLM:
+  version: GLM5.3-Flash
+  max_tokens: 16384
+  temperature: 0
+  extra_body: {thinking: {type: enabled}}
+  allow_reasoning: true
+Qwen:
+  version: Qwen3.8-Flash-Next-FP8
+  max_tokens: 4096
+  temperature: 0
+  extra_body: {chat_template_kwargs: {enable_thinking: false}}
+  allow_reasoning: false
