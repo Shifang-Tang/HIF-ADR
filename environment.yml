@@ -1,3 +1,4 @@
+# For GPU runs and HGT acceleration, install CUDA-matched torch==2.6.0 and pyg_lib first as shown in README.md.
 name: hif-adr
 channels:
   - conda-forge

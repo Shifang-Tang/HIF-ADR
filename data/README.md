@@ -4,12 +4,13 @@
 
 ## Download and extract (run from the HIF-ADR project root)
 
-```powershell
-New-Item -ItemType Directory -Path release_assets -Force | Out-Null
-foreach ($part in @("common") + (2015..2025) + @("2026Q1")) {
-    Invoke-WebRequest -Uri "https://github.com/Shifang-Tang/HIF-ADR/releases/latest/download/data_$part.zip" -OutFile "release_assets/data_$part.zip" -ErrorAction Stop
-    python -m zipfile -e "release_assets/data_$part.zip" .
-}
+```bash
+mkdir -p release_assets
+for part in common $(seq 2015 2025) 2026Q1; do
+    curl -fL "https://github.com/Shifang-Tang/HIF-ADR/releases/latest/download/data_${part}.zip" \
+        -o "release_assets/data_${part}.zip"
+    python -m zipfile -e "release_assets/data_${part}.zip" .
+done
 ```
 
 ## Files

@@ -1,14 +1,18 @@
 # HIF-ADR
 
-## Environment (PowerShell 7, Python 3.12)
+## Environment
 
-```powershell
-python -m venv .venv
-$py = if ($IsWindows) { ".\.venv\Scripts\python.exe" } else { "./.venv/bin/python" }
-& $py -m pip install -r requirements.txt
+Tested with Python 3.12, PyTorch 2.6.0, and PyTorch Geometric 2.6.1 on Linux with CUDA.
+
+```bash
+conda create -n hif-adr python=3.12 -y
+conda activate hif-adr
+
+# Replace cu124 with your CUDA version (e.g., cu118, cu124, cu126, or cpu)
+pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+pip install torch-geometric==2.6.1 pyg_lib -f https://data.pyg.org/whl/torch-2.6.0+cu124.html
+pip install -r requirements.txt
 ```
-
-[PyTorch 2.6.0 CUDA installation](https://pytorch.org/get-started/previous-versions/#v260)
 
 ## Inputs
 
@@ -20,29 +24,29 @@ $py = if ($IsWindows) { ".\.venv\Scripts\python.exe" } else { "./.venv/bin/pytho
 
 ## Training and evaluation
 
-```powershell
-& $py -m src.run_encoding
-& $py -m src.build_case_graphs
-& $py -m src.build_random_split
-& $py -m src.train --output work/runs/hif_adr
-& $py -m src.evaluate --checkpoint work/runs/hif_adr/model.pt --output work/runs/hif_adr/test.json
+```bash
+python -m src.run_encoding
+python -m src.build_case_graphs
+python -m src.build_random_split
+python -m src.train --output work/runs/hif_adr
+python -m src.evaluate --checkpoint work/runs/hif_adr/model.pt --output work/runs/hif_adr/test.json
 ```
 
 <details>
 <summary>Baselines and ablations</summary>
 
-```powershell
-& $py -m src.baselines.drug_adr_freq --output work/runs/drug_adr_freq
-foreach ($method in "mlp", "transformer", "gat", "rgcn") {
-    $run = "work/runs/$method"
-    & $py -m src.baselines.train --model $method --output $run
-    & $py -m src.baselines.evaluate --checkpoint "$run/model.pt" --output "$run/test.json"
-}
-foreach ($variant in "without_regimen", "only_ps") {
-    $run = "work/runs/$variant"
-    & $py -m src.train --variant $variant --output $run
-    & $py -m src.evaluate --checkpoint "$run/model.pt" --output "$run/test.json"
-}
+```bash
+python -m src.baselines.drug_adr_freq --output work/runs/drug_adr_freq
+for method in mlp transformer gat rgcn; do
+    run="work/runs/$method"
+    python -m src.baselines.train --model "$method" --output "$run"
+    python -m src.baselines.evaluate --checkpoint "$run/model.pt" --output "$run/test.json"
+done
+for variant in without_regimen only_ps; do
+    run="work/runs/$variant"
+    python -m src.train --variant "$variant" --output "$run"
+    python -m src.evaluate --checkpoint "$run/model.pt" --output "$run/test.json"
+done
 ```
 
 </details>
@@ -50,10 +54,10 @@ foreach ($variant in "without_regimen", "only_ps") {
 <details>
 <summary>2026Q1 temporal validation</summary>
 
-```powershell
-& $py -m experiments.temporal.run_encoding
-& $py -m experiments.temporal.build_case_graphs
-& $py -m experiments.temporal.evaluate --runs-root work/runs --output work/temporal_metrics.json
+```bash
+python -m experiments.temporal.run_encoding
+python -m experiments.temporal.build_case_graphs
+python -m experiments.temporal.evaluate --runs-root work/runs --output work/temporal_metrics.json
 ```
 
 </details>
